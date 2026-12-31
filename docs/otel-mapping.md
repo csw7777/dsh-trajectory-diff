@@ -1,6 +1,8 @@
 # Minimal OpenTelemetry mapping
 
-Status: W02 development contract. This API is not part of the v0.1.0 release and is not yet connected to the `/diff` command.
+Status: shipped in v0.2.0 as the `dsh-trajectory-diff/otel` entry point. The
+mapping is read-only and is not yet wired into the `/diff` command; see
+"Current boundaries" below.
 
 `projectOTel(input)` accepts an OTLP/JSON export string and returns `TrajectoryEvent[]`. It flattens `resourceSpans[].scopeSpans[].spans[]` in wire order. Parsing and projection are read-only: they do not execute model or tool work.
 
