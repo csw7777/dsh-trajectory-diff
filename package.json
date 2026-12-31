@@ -1,6 +1,6 @@
 {
   "name": "dsh-trajectory-diff",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Deterministic semantic diff for DeepSeek Harness session trajectories",
   "repository": {
     "type": "git",
