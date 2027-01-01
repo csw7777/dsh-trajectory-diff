@@ -17,17 +17,18 @@ function run(command, args, directory) {
 // plugin's Loader-composition test targets. Upstream master moves faster than
 // the plugin can track, so an unpinned clone breaks CI on unrelated upstream
 // changes. Bump DSH_PIN deliberately after adapting the tests.
-const DSH_PIN = 'e2e0af815966'
+const DSH_PIN = 'e2e0af815966038607f7a2eb04cbfd38ee57c354'
 
 if (!existsSync(dsh)) {
   mkdirSync(worktrees, { recursive: true })
   run('git', ['clone', '--depth', '1', 'https://github.com/deepseek-ai/deepseek-harness.git', dsh], root)
 }
+// Fetch the pinned commit by full SHA; short SHAs are not valid remote refs.
 run('git', ['-C', dsh, 'fetch', '--depth', '1', 'origin', DSH_PIN], root)
 // Idempotent: only check out when the worktree is not already at the pin, so
 // repeated CI runs do not re-checkout an up-to-date tree.
 const head = execFileSync('git', ['-C', dsh, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
-if (head !== DSH_PIN) {
+if (!head.startsWith(DSH_PIN)) {
   run('git', ['-C', dsh, 'checkout', '--detach', DSH_PIN], root)
 }
 
